@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rim Mazgout · Digital Transformation & AI Engineering Student</title>
+  <meta name="description" content="Portfolio of Rim Mazgout, fifth-year Digital Transformation & Artificial Intelligence engineering student at ENSA Al Hoceima, looking for a final-year project (PFE) internship.">
+  <meta name="theme-color" content="#cfe4fa">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%237d2235%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Georgia%22 font-size=%2226%22 fill=%22white%22 text-anchor=%22middle%22%3ERM%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/playfair-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/rim-character.webp" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.js", "three/addons/": "./assets/vendor/addons/" } }</script>
+</head>
+<body class="stage-loading mode-3d">
+  <a class="skip-link" href="#content" data-action="mode-2d">Skip to the accessible portfolio</a>
+
+  <noscript>
+    <div class="noscript">
+      <h1>Rim Mazgout</h1>
+      <p>Fifth-year Digital Transformation &amp; AI engineering student at ENSA Al Hoceima, looking for a PFE internship.</p>
+      <p><a href="mailto:rimmazgout204@gmail.com">rimmazgout204@gmail.com</a> · <a href="tel:+212682036642">+212 682 036 642</a> · <a href="resume-RimMazgout-.pdf" download="Rim-Mazgout-CV.pdf">Download CV</a></p>
+    </div>
+  </noscript>
+
+  <!-- Loading -------------------------------------------------------- -->
+  <div id="loader" role="status" aria-live="polite">
+    <img class="loader-background" src="WhatsApp Image 2026-12-28 at 21.50.43.jpeg" alt="" aria-hidden="true" width="4032" height="3024" fetchpriority="high">
+    <div class="loader-inner">
+      <div class="monogram" aria-hidden="true">RM</div>
+      <p class="loader-label"><span id="loader-text">Loading</span> <span id="loader-pct">0%</span></p>
+      <div class="loader-bar" aria-hidden="true"><span id="loader-fill"></span></div>
+    </div>
+  </div>
+
+  <div id="app">
+    <canvas id="scene" tabindex="0" aria-label="Interactive 3D world of Rim's portfolio. All content is also available through the navigation and the 2D view."></canvas>
+    <div class="fallback-sky" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span></div>
+    <div id="labels"></div>
+    <div class="cursor-light" aria-hidden="true"></div>
+
+    <!-- 1 + 2. Opening introduction and character reveal --------------- -->
+    <section id="intro" aria-labelledby="intro-title" hidden>
+      <div class="intro-figure" id="intro-figure">
+        <div class="figure-anim">
+          <img id="character" src="assets/img/rim-character.webp" alt="Illustration of Rim Mazgout: long dark wavy hair, sunglasses on her head, a long dark-brown leather coat, brown top, beige skirt, tall dark boots and a small handbag" width="498" height="1335" decoding="async">
+          <span class="figure-board" aria-hidden="true"></span>
+          <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="speech" aria-hidden="true">Hi, I’m Rim!</span>
+        </div>
+      </div>
+      <div class="intro-copy">
+        <div class="intro-step step-hello">
+          <p class="eyebrow">Portfolio · ENSA Al Hoceima</p>
+          <h1 id="intro-title" tabindex="-1">Hello, I’m Rim Mazgout</h1>
+          <p class="lead" data-bind="intro"></p>
+          <div class="actions">
+            <button type="button" class="btn primary" id="btn-meet">Meet my character <span aria-hidden="true">→</span></button>
+            <button type="button" class="btn ghost" data-action="mode-2d">Accessible version</button>
+          </div>
+        </div>
+        <div class="intro-step step-reveal" hidden>
+          <p class="eyebrow">Meet my character</p>
+          <h2 id="reveal-title" tabindex="-1">This is me, ready to ride</h2>
+          <p class="lead">She will carry you on her hoverboard through my world: my studies and experience, a museum of my projects, and the post office where you can reach me.</p>
+          <div class="actions">
+            <button type="button" class="btn primary" id="btn-enter">Enter my world <span aria-hidden="true">→</span></button>
+            <button type="button" class="btn ghost" id="btn-skip">Skip animation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <header class="topbar">
+      <a class="brand" href="#hero" data-action="home"><span class="monogram small" aria-hidden="true">RM</span><span>Rim Mazgout</span></a>
+      <nav class="mainnav" aria-label="Main">
+        <ul>
+          <li><a href="#about" data-open="about">About</a></li>
+          <li><a href="#projects" data-open="projects">Projects</a></li>
+          <li><a href="#contact" data-open="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <a class="btn small cv-link" data-bind-href="cv" download="Rim-Mazgout-CV.pdf">Download CV</a>
+        <button type="button" class="icon-btn" id="btn-sound" aria-pressed="false" title="Sound (muted by default)"><span class="ico" aria-hidden="true">♪</span><span class="lbl">Sound off</span></button>
+        <button type="button" class="icon-btn only-3d" id="btn-time" title="Day/night cycle"><span class="ico" aria-hidden="true">☀</span><span class="lbl">Cycle: auto</span></button>
+        <button type="button" class="icon-btn" id="btn-mode" data-action="toggle-mode"><span class="ico" aria-hidden="true">▦</span><span class="lbl">2D view</span></button>
+      </div>
+    </header>
+
+    <!-- 3. Hero ------------------------------------------------------------ -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-sky"><span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="island i1"></span><span class="island i2"></span></div>
+        <img class="hero-character" src="assets/img/rim-character.webp" alt="" width="498" height="1335" loading="lazy">
+      </div>
+      <h1 id="hero-title" class="hero-title" tabindex="-1">Rim Mazgout</h1>
+      <div class="hero-copy">
+        <p class="hero-headline" data-bind="headline"></p>
+        <p class="hero-sub">5th-year student at ENSA Al Hoceima · <strong>Open to a PFE internship</strong></p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="btn-explore">Explore my world <span aria-hidden="true">→</span></button>
+          <a class="btn ghost" href="#projects" data-open="projects">View projects</a>
+        </div>
+        <p class="hero-hint only-3d"><span class="kbd-hint">Keyboard: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to ride</span><span class="touch-hint">Touch: use the on-screen pad</span></p>
+      </div>
+    </section>
+
+    <div id="hud" class="only-3d">
+      <ul class="controls" aria-label="Controls">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span>Move</span></li>
+        <li><kbd>Shift</kbd> <span>Boost</span></li>
+        <li><kbd>Space</kbd> <span>Jump</span></li>
+        <li><kbd>E</kbd> <span>Interact</span></li>
+        <li><kbd>M</kbd> <span>Map</span></li>
+        <li><kbd>R</kbd> <span>Reset</span></li>
+        <li><kbd>Esc</kbd> <span>Pause</span></li>
+        <li class="mouse">Drag <span>orbit</span> · Wheel <span>zoom</span></li>
+      </ul>
+      <button type="button" id="prompt" hidden></button>
+      <button type="button" id="minimap-btn" aria-label="Open the map (M)"><canvas id="minimap" width="220" height="220"></canvas></button>
+      <div id="touch" aria-label="Touch controls">
+        <div class="joy" id="joy" aria-hidden="true"><span class="knob"></span></div>
+        <div class="touch-btns">
+          <button type="button" id="t-boost" aria-label="Boost">Boost</button>
+          <button type="button" id="t-jump" aria-label="Jump">Jump</button>
+          <button type="button" id="t-act" aria-label="Interact">E</button>
+          <button type="button" id="t-map" aria-label="Map">Map</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessible content: drawer in 3D mode, full page in 2D mode ---------- -->
+  <div id="drawer-backdrop" hidden></div>
+  <div id="drawer">
+    <button type="button" class="drawer-close" id="drawer-close" aria-label="Close panel">✕</button>
+    <main id="content" tabindex="-1">
+      <section id="about" class="panel" aria-labelledby="about-title"></section>
+      <section id="projects" class="panel" aria-labelledby="projects-title"></section>
+      <section id="contact" class="panel" aria-labelledby="contact-title"></section>
+      <footer class="site-footer">
+        <p>© <span data-bind="year"></span> Rim Mazgout · Al Hoceima, Morocco</p>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="project-dialog" aria-labelledby="pd-title">
+    <div class="pd-inner"></div>
+  </dialog>
+
+  <dialog id="map-dialog" aria-labelledby="map-title">
+    <div class="map-inner">
+      <div class="map-head">
+        <h2 id="map-title">Map of the island</h2>
+        <button type="button" class="drawer-close static" data-close aria-label="Close map">✕</button>
+      </div>
+      <canvas id="map-canvas" width="560" height="560" aria-hidden="true"></canvas>
+      <div class="map-list" id="map-list" aria-label="Fast travel"></div>
+    </div>
+  </dialog>
+
+  <dialog id="pause-dialog" aria-labelledby="pause-title">
+    <div class="pause-inner">
+      <h2 id="pause-title">Paused</h2>
+      <div class="actions column">
+        <button type="button" class="btn primary" data-close>Resume</button>
+        <button type="button" class="btn ghost" id="pause-reset">Reset position</button>
+        <button type="button" class="btn ghost" id="pause-map">Open map</button>
+        <button type="button" class="btn ghost" data-action="mode-2d">Switch to 2D view</button>
+      </div>
+      <ul class="controls static">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / arrows <span>Move</span></li>
+        <li><kbd>Shift</kbd> <span>Boost</span></li><li><kbd>Space</kbd> <span>Jump</span></li>
+        <li><kbd>E</kbd> <span>Interact</span></li><li><kbd>M</kbd> <span>Map</span></li>
+        <li><kbd>R</kbd> <span>Reset</span></li><li>Drag <span>orbit</span> · Wheel <span>zoom</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
